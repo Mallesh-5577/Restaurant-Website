@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="IRAA Restaurant — Authentic Hyderabadi & Mughal cuisine in Himayatnagar. Savor our legendary Chicken Dum Biryani, Kebabs & Mandi." />
+  <title>IRAA Restaurant | Authentic Flavours of Hyderabad</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <style>
+    #coming-soon-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s, visibility .3s;
+    }
+
+    #coming-soon-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .csm-box {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 3rem 2rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader-logo">IRAA</div>
+    <div class="loader-dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <nav id="navbar" class="transparent" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-main">IRAA</span>
+        <span class="nav-logo-sub">Restaurant</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="reservation.html" class="nav-cta nav-book-btn">Book Table</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <nav id="nav-mobile">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="menu.html">Menu</a><a href="gallery.html">Gallery</a>
+    <a href="reviews.html">Reviews</a><a href="contact.html">Contact</a>
+    <a href="reservation.html">Book a Table</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg" role="img" aria-label="Restaurant interior"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-label">Welcome to</span>
+      <h1 class="hero-title">IRAA <span>Restaurant</span></h1>
+      <p class="hero-tagline">Where every bite tells a story — experience the rich heritage of Hyderabadi flavours, from
+        legendary dum biryani to smoky kebabs and royal mandi.</p>
+      <div class="hero-buttons">
+        <a href="menu.html" class="btn btn-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M9 5H7a2 2 0 00-2 2v12l3-3 3 3 3-3 3 3V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 5h6" />
+          </svg>
+          View Menu
+        </a>
+        <a href="reservation.html" class="btn btn-outline-cream">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          Book Table
+        </a>
+        <button class="btn btn-outline-cream" onclick="showComingSoon()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.14-.88l3.14-6.12H6" />
+          </svg>
+          Order Online
+        </button>
+      </div>
+      <div class="hero-rating">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+            class="star">★</span><span class="star empty">★</span></div>
+        <span><strong>4.3</strong> / 5 · 800+ Reviews</span>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="hero-scroll-line"></div><span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-target="4.3">4.3</div>
+        <div class="stat-label">⭐ Average Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="2000">0</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="50">0</div>
+        <div class="stat-label">Signature Dishes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" style="font-size:1.6rem">12 PM+</div>
+        <div class="stat-label">Open Daily</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR DISHES -->
+  <section id="popular">
+    <div class="section-label" data-reveal>Our Specialties</div>
+    <h2 class="section-title" data-reveal data-reveal-delay="100">Most <span>Loved Dishes</span></h2>
+    <div class="gold-divider" data-reveal></div>
+    <p class="section-subtitle" data-reveal data-reveal-delay="200">Handcrafted with generations-old recipes, these
+      dishes keep our guests coming back for more.</p>
+    <div class="dishes-grid">
+      <article class="dish-card" data-reveal data-reveal-delay="100">
+        <div class="dish-card-img">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80" alt="Chicken Dum Biryani"
+            loading="lazy" />
+          <span class="dish-card-badge">🔥 Bestseller</span>
+        </div>
+        <div class="dish-card-body">
+          <div class="dish-card-category">Biryani</div>
+          <h3 class="dish-card-name">Chicken Dum Biryani</h3>
+          <p class="dish-card-desc">Slow-cooked in a sealed handi with saffron-infused rice, tender chicken and aromatic
+            whole spices.</p>
+          <div class="dish-card-footer">
+            <div class="dish-price">₹280<span class="dish-price-sub">per serving</span></div>
+            <button class="dish-order-btn" onclick="showComingSoon()">Order</button>
+          </div>
+        </div>
+      </article>
+      <article class="dish-card" data-reveal data-reveal-delay="200">
+        <div class="dish-card-img">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Mixed Kebab Platter"
+            loading="lazy" />
+          <span class="dish-card-badge">⭐ Signature</span>
+        </div>
+        <div class="dish-card-body">
+          <div class="dish-card-category">Starters</div>
+          <h3 class="dish-card-name">Mixed Kebab Platter</h3>
+          <p class="dish-card-desc">A royal spread of seekh kebabs, chicken tikka and reshmi kebabs, grilled over live
+            charcoal.</p>
+          <div class="dish-card-footer">
+            <div class="dish-price">₹420<span class="dish-price-sub">per platter</span></div>
+            <button class="dish-order-btn" onclick="showComingSoon()">Order</button>
+          </div>
+        </div>
+      </article>
+      <article class="dish-card" data-reveal data-reveal-delay="300">
+        <div class="dish-card-img">
+          <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80" alt="Lamb Mandi"
+            loading="lazy" />
+          <span class="dish-card-badge">👑 Royal Pick</span>
+        </div>
+        <div class="dish-card-body">
+          <div class="dish-card-category">Mandi</div>
+          <h3 class="dish-card-name">Lamb Mandi</h3>
+          <p class="dish-card-desc">Whole slow-roasted lamb on fragrant saffron rice — a traditional Yemeni masterpiece,
+            IRAA's crown jewel.</p>
+          <div class="dish-card-footer">
+            <div class="dish-price">₹1,200<span class="dish-price-sub">per portion</span></div>
+            <button class="dish-order-btn" onclick="showComingSoon()">Order</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem" data-reveal>
+      <a href="menu.html" class="btn btn-gold">Explore Full Menu →</a>
+    </div>
+  </section>
+
+  <!-- ABOUT SNIPPET -->
+  <section id="about-home">
+    <div class="about-home-grid">
+      <div class="about-home-image" data-reveal="left">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80"
+          alt="IRAA Restaurant dining interior" loading="lazy" />
+        <div class="about-home-image-frame"></div>
+        <div class="about-home-badge">
+          <span class="about-home-badge-num">5+</span>
+          <span class="about-home-badge-label">Years of Excellence</span>
+        </div>
+      </div>
+      <div class="about-home-content" data-reveal="right">
+        <div class="section-label" style="text-align:left">Our Story</div>
+        <h2 class="section-title" style="text-align:left">A Legacy of <span>Royal Flavours</span></h2>
+        <div class="gold-divider" style="margin-left:0"></div>
+        <p class="about-home-text">Born in the heart of Himayatnagar, IRAA Restaurant was founded with a singular
+          passion — to bring the authentic flavours of Hyderabadi and Mughal cuisine to every table. Our recipes, passed
+          down through generations, combine the finest spices with slow-cooking traditions that have stood the test of
+          time.</p>
+        <p class="about-home-text">Every dish at IRAA is a journey — from the rich aroma of dum biryani to the smoky
+          perfection of charcoal-grilled kebabs and the grandeur of our signature mandi.</p>
+        <div class="about-home-features">
+          <div class="about-feature-item">
+            <div class="about-feature-icon">🌿</div><span>Fresh, premium ingredients daily</span>
+          </div>
+          <div class="about-feature-item">
+            <div class="about-feature-icon">🔥</div><span>Authentic dum & charcoal cooking</span>
+          </div>
+          <div class="about-feature-item">
+            <div class="about-feature-icon">👨‍🍳</div><span>Master chefs with 15+ years experience</span>
+          </div>
+          <div class="about-feature-item">
+            <div class="about-feature-icon">🏡</div><span>Warm, family-friendly ambience</span>
+          </div>
+        </div>
+        <a href="about.html" class="btn btn-outline-gold">Learn Our Story →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS PREVIEW -->
+  <section id="reviews-preview">
+    <div class="section-label" data-reveal>Testimonials</div>
+    <h2 class="section-title" data-reveal data-reveal-delay="100">What Our <span>Guests Say</span></h2>
+    <div class="gold-divider" data-reveal></div>
+    <div class="reviews-grid">
+      <article class="review-card" data-reveal data-reveal-delay="100">
+        <div class="review-quote">"</div>
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+            class="star">★</span><span class="star">★</span></div>
+        <p class="review-text">The Chicken Dum Biryani is absolutely mind-blowing! The rice was perfectly cooked and the
+          spices were balanced to perfection. I've tried biryani all over Hyderabad, but IRAA is unbeatable.</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">Rahul Sharma</div>
+            <div class="review-date">March 2025 · Google</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card" data-reveal data-reveal-delay="200">
+        <div class="review-quote">"</div>
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+            class="star">★</span><span class="star">★</span></div>
+        <p class="review-text">Came here for my anniversary dinner and the staff went above and beyond. The Lamb Mandi
+          was a showstopper — my family was completely blown away. The ambience is so warm and welcoming.</p>
+        <div class="review-author">
+          <div class="review-avatar">P</div>
+          <div>
+            <div class="review-name">Priya Menon</div>
+            <div class="review-date">April 2025 · Zomato</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card" data-reveal data-reveal-delay="300">
+        <div class="review-quote">"</div>
+        <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+            class="star">★</span><span class="star empty">★</span></div>
+        <p class="review-text">Best kebabs in the city — period. The seekh kebab and reshmi kebab are just unreal. Fast
+          service, great pricing, and the restaurant looks stunning. Will definitely be back!</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Arjun Reddy</div>
+            <div class="review-date">April 2025 · Google</div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem" data-reveal>
+      <a href="reviews.html" class="btn btn-gold">Read All Reviews →</a>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM GRID -->
+  <section id="instagram-grid">
+    <div class="section-label" data-reveal>Food Gallery</div>
+    <h2 class="section-title" data-reveal data-reveal-delay="100">Taste It <span>Visually</span></h2>
+    <div class="gold-divider" data-reveal></div>
+    <div class="ig-grid" data-reveal data-reveal-delay="200">
+      <a href="gallery.html" class="ig-item"><img
+          src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=75" alt="Biryani"
+          loading="lazy" /></a>
+      <a href="gallery.html" class="ig-item"><img
+          src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=75" alt="Dining" loading="lazy" /></a>
+      <a href="gallery.html" class="ig-item"><img
+          src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=75" alt="Kebabs" loading="lazy" /></a>
+      <a href="gallery.html" class="ig-item"><img
+          src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=75" alt="Starters"
+          loading="lazy" /></a>
+      <a href="gallery.html" class="ig-item"><img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=75" alt="Ambience"
+          loading="lazy" /></a>
+      <a href="gallery.html" class="ig-item"><img
+          src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=75" alt="Desserts"
+          loading="lazy" /></a>
+    </div>
+    <div style="text-align:center;margin-top:2rem" data-reveal>
+      <a href="gallery.html" class="btn btn-outline-gold">View Full Gallery →</a>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section id="cta-banner">
+    <div class="cta-content">
+      <div class="section-label" data-reveal>Reserve Your Experience</div>
+      <h2 class="section-title" data-reveal data-reveal-delay="100">Ready for an <span>Unforgettable</span> Meal?</h2>
+      <div class="gold-divider" data-reveal></div>
+      <p class="cta-subtitle" data-reveal data-reveal-delay="200">Book your table today and let us take you on a
+        culinary journey through the royal flavours of Hyderabad.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap" data-reveal data-reveal-delay="300">
+        <a href="reservation.html" class="btn btn-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          Book a Table
+        </a>
+        <a href="tel:+919876543210" class="btn btn-outline-cream">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 11 19.79 19.79 0 01 1 2.33h3a2 2 0 012 1.72c.127.96.361 1.9.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 14.92z" />
+          </svg>
+          Call Us Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">IRAA</div>
+        <div class="footer-brand-sub">Restaurant · Himayatnagar</div>
+        <p class="footer-brand-desc">Bringing the royal heritage of Hyderabadi and Mughal cuisine to your table since
+          2019. Every dish crafted with love, tradition, and the finest ingredients.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+            </svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+            </svg></a>
+          <a href="https://wa.me/919876543210" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="16"
+              height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg></a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="menu.html">Our Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="reservation.html">Book a Table</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Open Hours</h3>
+        <div class="footer-info-item">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" width="16" height="16">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+          <div>
+            <div style="color:var(--color-cream);font-size:.875rem">Mon – Sun</div>
+            <div style="color:rgba(253,246,227,.6);font-size:.8rem">12:00 PM – 11:00 PM</div>
+          </div>
+        </div>
+        <div class="footer-info-item">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" width="16" height="16">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 11 19.79 19.79 0 011 2.33h3a2 2 0 012 1.72c.127.96.361 1.9.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 14.92z" />
+          </svg>
+          <a href="tel:+919876543210" style="color:rgba(253,246,227,.6)">+91 98765 43210</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Find Us</h3>
+        <div class="footer-info-item">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" width="16" height="16">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>IRAA Restaurant, Himayatnagar, Hyderabad, Telangana 500029</span>
+        </div>
+        <a href="contact.html" class="btn btn-outline-gold"
+          style="margin-top:1rem;font-size:.8rem;padding:.5rem 1.2rem">Get Directions →</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>© 2025 IRAA Restaurant. All rights reserved.</span>
+      <span>Made with ❤️ in Hyderabad</span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919876543210?text=Hello%20IRAA%20Restaurant!" class="whatsapp-float" target="_blank"
+    rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+  <button id="scroll-top" aria-label="Scroll to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.5">
+      <polyline points="18 15 12 9 6 15" />
+    </svg></button>
+
+  <!-- Coming Soon Modal -->
+  <div id="coming-soon-modal">
+    <div class="csm-box">
+      <div style="font-size:3rem;margin-bottom:1rem">🚀</div>
+      <h3 style="font-family:var(--font-heading);font-size:1.6rem;color:var(--color-text);margin-bottom:.5rem">Coming
+        Soon!</h3>
+      <p style="color:var(--color-text-light);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem">Our online ordering
+        system is being crafted with the same love as our food. In the meantime, reach us on WhatsApp!</p>
+      <a href="https://wa.me/919876543210?text=I'd%20like%20to%20place%20an%20order" class="btn btn-gold"
+        style="width:100%;justify-content:center;margin-bottom:.75rem" target="_blank">Order via WhatsApp</a>
+      <button onclick="closeComingSoon()"
+        style="background:none;border:none;color:var(--color-text-light);font-size:.85rem;cursor:pointer;width:100%">Maybe
+        Later</button>
+    </div>
+  </div>
+
+  <script>
+    function showComingSoon() { document.getElementById('coming-soon-modal').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeComingSoon() { document.getElementById('coming-soon-modal').classList.remove('open'); document.body.style.overflow = ''; }
+    document.getElementById('coming-soon-modal').addEventListener('click', function (e) { if (e.target === this) closeComingSoon(); });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Book a table at IRAA Restaurant in Himayatnagar, Hyderabad. Quick and easy online table reservation system." />
+  <title>Book a Table | IRAA Restaurant</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <style>
+    .res-bg {
+      position: relative;
+      background: var(--gradient-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column
+    }
+
+    .res-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=60') center/cover no-repeat;
+      opacity: .07;
+      pointer-events: none
+    }
+
+    .res-main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--navbar-h) + 3rem) var(--space-xl) 4rem
+    }
+
+    .res-split {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start
+    }
+
+    .res-info {
+      color: var(--color-cream)
+    }
+
+    .res-info .section-label {
+      text-align: left
+    }
+
+    .res-info-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem
+    }
+
+    .res-info-title span {
+      color: var(--color-gold)
+    }
+
+    .res-info-desc {
+      color: rgba(253, 246, 227, .65);
+      line-height: 1.8;
+      font-size: .95rem;
+      margin-bottom: 2rem
+    }
+
+    .res-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem
+    }
+
+    .res-benefit {
+      display: flex;
+      align-items: center;
+      gap: .875rem;
+      font-size: .875rem;
+      color: rgba(253, 246, 227, .75)
+    }
+
+    .res-benefit-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(201, 168, 76, .12);
+      border: 1px solid rgba(201, 168, 76, .2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0
+    }
+
+    .res-contact-quick {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap
+    }
+
+    @media(max-width:900px) {
+      .res-split {
+        grid-template-columns: 1fr
+      }
+
+      .res-main {
+        padding-top: calc(var(--navbar-h) + 2rem)
+      }
+    }
+
+    @media(max-width:480px) {
+      .form-row {
+        grid-template-columns: 1fr !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="page-loader">
+    <div class="loader-logo">IRAA</div>
+    <div class="loader-dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <nav id="navbar" class="scrolled">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><span class="nav-logo-main">IRAA</span><span
+          class="nav-logo-sub">Restaurant</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="reservation.html" class="nav-cta nav-book-btn active">Book Table</a>
+      <button class="nav-hamburger" id="nav-hamburger"
+        aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav id="nav-mobile">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="menu.html">Menu</a>
+    <a href="gallery.html">Gallery</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a>
+    <a href="reservation.html">Book a Table</a>
+  </nav>
+
+  <div class="res-bg">
+    <div class="res-main">
+      <div class="res-split">
+
+        <!-- Left Info -->
+        <div class="res-info" data-reveal="left">
+          <div class="section-label">Reservations</div>
+          <h1 class="res-info-title">Reserve Your <span>Royal Experience</span></h1>
+          <div class="gold-divider" style="margin-left:0"></div>
+          <p class="res-info-desc">Book a table at IRAA and prepare for an unforgettable culinary journey. Our warm team
+            is ready to make your visit extraordinary — for any occasion.</p>
+          <div class="res-benefits">
+            <div class="res-benefit">
+              <div class="res-benefit-icon">✅</div><span>Instant confirmation sent to your phone</span>
+            </div>
+            <div class="res-benefit">
+              <div class="res-benefit-icon">🕛</div><span>Open daily from 12:00 PM – 11:00 PM</span>
+            </div>
+            <div class="res-benefit">
+              <div class="res-benefit-icon">🎂</div><span>Special arrangements for anniversaries & birthdays</span>
+            </div>
+            <div class="res-benefit">
+              <div class="res-benefit-icon">👨‍👩‍👧</div><span>Family-friendly seating — groups of 2 to 50+</span>
+            </div>
+            <div class="res-benefit">
+              <div class="res-benefit-icon">🅿️</div><span>Free parking available on weekdays</span>
+            </div>
+          </div>
+          <div class="res-contact-quick">
+            <a href="tel:+919876543210" class="btn btn-outline-gold" style="font-size:.8rem;padding:.55rem 1.1rem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 013 .18h3a2 2 0 012 1.72c.127.96.361 1.9.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 14.92z" />
+              </svg>
+              +91 98765 43210
+            </a>
+            <a href="https://wa.me/919876543210?text=Hi%20IRAA!%20I'd%20like%20to%20book%20a%20table."
+              class="btn btn-gold" target="_blank" rel="noopener" style="font-size:.8rem;padding:.55rem 1.1rem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="reservation-wrapper" data-reveal="right" data-reveal-delay="100">
+
+          <!-- Step Indicator -->
+          <div class="step-indicator" id="step-indicator">
+            <div class="step-dot active" id="dot-1">1</div>
+            <div class="step-line" id="line-1"></div>
+            <div class="step-dot" id="dot-2">2</div>
+            <div class="step-line" id="line-2"></div>
+            <div class="step-dot" id="dot-3">3</div>
+          </div>
+
+          <!-- Step 1: Personal Info -->
+          <div class="form-step active" id="step-1">
+            <div class="form-step-title">Your Details</div>
+            <div class="form-step-subtitle">Let us know who's joining us for this special experience.</div>
+            <div class="form-row" style="margin-bottom:1rem">
+              <div class="form-group">
+                <label class="form-label" for="f-name">Full Name *</label>
+                <input type="text" id="f-name" class="form-input" placeholder="Your full name" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-phone">Phone Number *</label>
+                <input type="tel" id="f-phone" class="form-input" placeholder="+91 98765 43210" autocomplete="tel" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem">
+              <label class="form-label" for="f-email">Email Address</label>
+              <input type="email" id="f-email" class="form-input" placeholder="you@email.com" autocomplete="email" />
+            </div>
+            <div class="form-group" style="margin-bottom:1.5rem">
+              <label class="form-label" for="f-occasion">Occasion (optional)</label>
+              <select id="f-occasion" class="form-select">
+                <option value="">Select an occasion</option>
+                <option value="birthday">🎂 Birthday</option>
+                <option value="anniversary">💍 Anniversary</option>
+                <option value="date">💑 Romantic Date</option>
+                <option value="family">👨‍👩‍👧 Family Gathering</option>
+                <option value="corporate">💼 Corporate Lunch/Dinner</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <span style="font-size:.8rem;color:var(--color-text-light)">Step 1 of 2</span>
+              <button class="btn btn-gold" onclick="goStep(2)" id="step1-next">
+                Next Step
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Booking Details -->
+          <div class="form-step" id="step-2">
+            <div class="form-step-title">Booking Details</div>
+            <div class="form-step-subtitle">Tell us when you'd like to visit and how many guests.</div>
+            <div class="form-row" style="margin-bottom:1rem">
+              <div class="form-group">
+                <label class="form-label" for="f-date">Date *</label>
+                <input type="date" id="f-date" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-time">Time *</label>
+                <select id="f-time" class="form-select">
+                  <option value="">Select time</option>
+                  <option>12:00 PM</option>
+                  <option>12:30 PM</option>
+                  <option>01:00 PM</option>
+                  <option>01:30 PM</option>
+                  <option>02:00 PM</option>
+                  <option>02:30 PM</option>
+                  <option>03:00 PM</option>
+                  <option>06:00 PM</option>
+                  <option>06:30 PM</option>
+                  <option>07:00 PM</option>
+                  <option>07:30 PM</option>
+                  <option>08:00 PM</option>
+                  <option>08:30 PM</option>
+                  <option>09:00 PM</option>
+                  <option>09:30 PM</option>
+                  <option>10:00 PM</option>
+                  <option>10:30 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem">
+              <label class="form-label" for="f-guests">Number of Guests *</label>
+              <select id="f-guests" class="form-select">
+                <option value="">Select guests</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+                <option>11–15</option>
+                <option>16–20</option>
+                <option>21–30</option>
+                <option>30+</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:1.5rem">
+              <label class="form-label" for="f-requests">Special Requests</label>
+              <textarea id="f-requests" class="form-textarea" rows="3"
+                placeholder="Window seating preference, dietary requirements, decorations for special occasion…"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-outline-gold" onclick="goStep(1)" style="font-size:.875rem">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+                Back
+              </button>
+              <button class="btn btn-gold" onclick="submitReservation()" id="submit-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Confirm Booking
+              </button>
+            </div>
+          </div>
+
+          <!-- Success -->
+          <div class="reservation-success" id="res-success">
+            <div class="success-icon">
+              <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <h2 class="success-title">Booking Confirmed! 🎉</h2>
+            <p class="success-message">Thank you for choosing IRAA! Your table has been reserved. We'll send a
+              confirmation to your phone shortly. We can't wait to welcome you!</p>
+            <div class="success-details" id="success-details">
+              <div class="success-detail-row"><span>Guest Name</span><strong id="sd-name">—</strong></div>
+              <div class="success-detail-row"><span>Phone</span><strong id="sd-phone">—</strong></div>
+              <div class="success-detail-row"><span>Date</span><strong id="sd-date">—</strong></div>
+              <div class="success-detail-row"><span>Time</span><strong id="sd-time">—</strong></div>
+              <div class="success-detail-row"><span>Guests</span><strong id="sd-guests">—</strong></div>
+              <div class="success-detail-row"><span>Occasion</span><strong id="sd-occasion">—</strong></div>
+            </div>
+            <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+              <a id="wa-confirm" href="#" class="btn btn-gold" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Confirm via WhatsApp
+              </a>
+              <a href="menu.html" class="btn btn-outline-gold">Browse Menu →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg
+      viewBox="0 0 24 24">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg></a>
+
+  <script>
+    // Set min date to today
+    const dateInput = document.getElementById('f-date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    function showErr(msg) { alert(msg); }
+
+    function goStep(n) {
+      if (n === 2) {
+        const name = document.getElementById('f-name').value.trim();
+        const phone = document.getElementById('f-phone').value.trim();
+        if (!name) { showErr('Please enter your full name.'); return; }
+        if (!phone) { showErr('Please enter your phone number.'); return; }
+      }
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-' + n).classList.add('active');
+
+      // Step indicator
+      for (let i = 1; i <= 3; i++) {
+        const dot = document.getElementById('dot-' + i);
+        if (i < n) { dot.classList.remove('active'); dot.classList.add('done'); dot.innerHTML = '✓'; }
+        else if (i === n) { dot.classList.add('active'); dot.classList.remove('done'); dot.innerHTML = i; }
+        else { dot.classList.remove('active', 'done'); dot.innerHTML = i; }
+      }
+      if (n > 1) document.getElementById('line-' + (n - 1)).classList.add('done');
+      document.querySelector('.reservation-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function submitReservation() {
+      const date = document.getElementById('f-date').value;
+      const time = document.getElementById('f-time').value;
+      const guests = document.getElementById('f-guests').value;
+      if (!date) { showErr('Please select a date.'); return; }
+      if (!time) { showErr('Please select a time.'); return; }
+      if (!guests) { showErr('Please select number of guests.'); return; }
+
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const occasion = document.getElementById('f-occasion').value;
+      const formatted = new Date(date).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const occ = occasion ? document.getElementById('f-occasion').options[document.getElementById('f-occasion').selectedIndex].text : 'Regular Dining';
+
+      document.getElementById('sd-name').textContent = name;
+      document.getElementById('sd-phone').textContent = phone;
+      document.getElementById('sd-date').textContent = formatted;
+      document.getElementById('sd-time').textContent = time;
+      document.getElementById('sd-guests').textContent = guests + ' guest' + (parseInt(guests) > 1 ? 's' : '');
+      document.getElementById('sd-occasion').textContent = occ;
+
+      const waMsg = encodeURIComponent(`Hello IRAA Restaurant! I'd like to confirm my table reservation:\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n📅 Date: ${formatted}\n🕐 Time: ${time}\n👥 Guests: ${guests}\n🎉 Occasion: ${occ}\n\nPlease confirm my booking. Thank you!`);
+      document.getElementById('wa-confirm').href = `https://wa.me/919876543210?text=${waMsg}`;
+
+      // Update dots
+      ['dot-1', 'dot-2', 'dot-3'].forEach((id, i) => {
+        const d = document.getElementById(id);
+        d.classList.remove('active'); d.classList.add('done'); d.innerHTML = '✓';
+      });
+      ['line-1', 'line-2'].forEach(id => document.getElementById(id).classList.add('done'));
+
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('res-success').classList.add('show');
+      document.querySelector('.reservation-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
