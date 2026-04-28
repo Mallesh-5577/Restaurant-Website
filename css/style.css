@@ -204,14 +204,17 @@ select {
 }
 
 #navbar.transparent {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
 #navbar.scrolled {
-  background: rgba(26, 14, 0, 0.96);
+  background: rgba(0, 0, 0, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
 }
 
 .nav-container {
@@ -355,7 +358,7 @@ select {
   top: var(--navbar-h);
   left: 0;
   right: 0;
-  background: rgba(26, 14, 0, 0.97);
+  background: rgba(0, 0, 0, 0.98);
   backdrop-filter: blur(20px);
   padding: var(--space-lg) var(--space-xl);
   gap: var(--space-sm);
